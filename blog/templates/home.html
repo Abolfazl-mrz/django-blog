@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>django project</title>
+
+</head>
+
+<body style="background-color: rgb(83, 227, 249);">
+
+  {% for post in posts %}
+  <a href="{% url 'post_detail' post.id %}">
+    {{post.title}} <br>
+    <hr>
+  </a>
+
+
+  {% endfor %}
+
+  <br><br>
+  
+
+
+</body>
+
+</html>
