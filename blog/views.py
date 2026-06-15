@@ -2,6 +2,7 @@ from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth.models import User
 from django.contrib.auth import authenticate, login, logout
 from django.contrib.auth.decorators import login_required
+from django.contrib import messages
 from .models import Post
 from .forms import PostForm
 
@@ -43,6 +44,10 @@ def create_post(request):
                 title=form.cleaned_data["title"],
                 content=form.cleaned_data["content"] 
             )
+            messages.success(
+                request,
+                "پست با موفقیت ایجاد شد"
+            )
             return redirect("post_list")
         
     else:
@@ -63,6 +68,10 @@ def edit_post(request, post_id):
         posts.title = request.POST.get("title")
         posts.content = request.POST.get("content")
         posts.save()
+        messages.success(
+            request,
+            "پست با موفقیت ویرایش شد"
+        )
         return redirect("post_detail", post_id =posts.id)
     return render(
         request,
@@ -77,6 +86,10 @@ def delete_post(request, post_id):
 
     if request.method == "POST":
         posts.delete()
+        messages.success(
+            request,
+            "پست با موفقیت حذف شد"
+        )
         return redirect("post_list")
     
     return render(
@@ -96,6 +109,10 @@ def register(request):
             username=username,
             password=password
         )
+        messages.success(
+            request,
+            "شما ثبت نام کردید"
+        )
         return redirect("post_list")
     return render(request, "register.html")
 
@@ -114,6 +131,10 @@ def login_user(request):
 
         if user is not None:
             login(request, user)
+            messages.success(
+                request,
+                "شما لاگین کردید"
+            )
             return redirect("/")
         
     return render(request, "login_user.html")
@@ -121,7 +142,10 @@ def login_user(request):
 def logout_user(request):
 
     logout(request)
-
+    messages.success(
+        request,
+        "شما از حساب کاربری خود خروج کردید"
+    )
     return redirect("home")
 
 
