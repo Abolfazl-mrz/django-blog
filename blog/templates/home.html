@@ -1,28 +1,14 @@
-<!DOCTYPE html>
-<html lang="en">
+{% extends 'base.html' %}
 
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>django project</title>
+{% block content %}
 
-</head>
+{% for post in posts %}
 
-<body style="background-color: rgb(83, 227, 249);">
+<a href="{% url 'post_detail' post.id %}">{{post.title}}</a>
+<br>
+<hr>
 
-  {% for post in posts %}
-  <a href="{% url 'post_detail' post.id %}">
-    {{post.title}} <br>
-    <hr>
-  </a>
+{% endfor %}
 
 
-  {% endfor %}
-
-  <br><br>
-  
-
-
-</body>
-
-</html>
+{% endblock %}

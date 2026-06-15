@@ -1,18 +1,12 @@
-<!DOCTYPE html>
-<html lang="en">
+{% extends 'base.html' %}
 
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>{{post.title}}</title>
-</head>
+{% block content %}
 
-<body>
-  {% for post in posts %}
-  <h1>{{post.title}}</h1>
-  <p>{{post.content}}</p>
-  {% endfor %}
-  <a href="{% url 'create_post' %}">پست جدید</a>
-</body>
+{% for post in posts %}
+<h1>{{post.title}}</h1>
+<p>{{post.content}}</p>
+{% endfor %}
+<a href="{% url 'create_post' %}">پست جدید</a>
 
-</html>
+
+{% endblock %}

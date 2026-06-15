@@ -1,4 +1,7 @@
 from django.shortcuts import render, redirect, get_object_or_404
+from django.contrib.auth.models import User
+from django.contrib.auth import authenticate, login, logout
+from django.contrib.auth.decorators import login_required
 from .models import Post
 from .forms import PostForm
 
@@ -11,6 +14,7 @@ def home(request):
         {"posts" :posts}
     )
 
+
 def post_detail(request, post_id):
     posts = Post.objects.get(id = post_id)
     return render(
@@ -18,6 +22,7 @@ def post_detail(request, post_id):
         "post_detail.html",
         {"posts":posts}
     ) 
+
 
 def post_list(request):
     posts = Post.objects.all()
@@ -27,6 +32,7 @@ def post_list(request):
         {"posts" : posts}
     )
 
+@login_required
 def create_post(request):
 
     if request.method == "POST":
@@ -48,10 +54,7 @@ def create_post(request):
         {"form":form}
     )
 
-
-
-        
-
+@login_required
 def edit_post(request, post_id):
 
     posts = get_object_or_404(Post, id=post_id)
@@ -68,9 +71,6 @@ def edit_post(request, post_id):
     )
         
 
-
-        
-
 def delete_post(request, post_id):
 
     posts = get_object_or_404(Post, id=post_id)
@@ -85,9 +85,44 @@ def delete_post(request, post_id):
         {"posts":posts}
     )
 
+def register(request):
 
+    if request.method == "POST":
+        
+        username = request.POST.get("username")
+        password = request.POST.get("password")
 
+        User.objects.create_user(
+            username=username,
+            password=password
+        )
+        return redirect("post_list")
+    return render(request, "register.html")
 
+def login_user(request):
+
+    if request.method == "POST":
+
+        username = request.POST.get("username")
+        password = request.POST.get("password")
+
+        user = authenticate(
+            request,
+            username=username,
+            password=password
+        )
+
+        if user is not None:
+            login(request, user)
+            return redirect("/")
+        
+    return render(request, "login_user.html")
+
+def logout_user(request):
+
+    logout(request)
+
+    return redirect("home")
 
 
 

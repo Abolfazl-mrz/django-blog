@@ -1,25 +1,16 @@
-<!DOCTYPE html>
-<html lang="en">
+{% extends 'base.html' %}
 
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Document</title>
-</head>
+{% block content %}
 
-<body>
-  <h1>create new post by user</h1>
-  <form action="" , method="post">
-    {% csrf_token %}
-    
-    {{ form }}
+<h1>create new post by user</h1>
+<form action="" , method="post">
+  {% csrf_token %}
 
-    <button type="submit">save</button>
-  </form>
-  <hr>
-  <hr>
-  
+  {{ form }}
 
-</body>
+  <button type="submit">save</button>
+</form>
+<hr>
+<hr>
 
-</html>
+{% endblock %}

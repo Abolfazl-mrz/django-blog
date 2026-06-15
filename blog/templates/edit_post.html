@@ -1,24 +1,22 @@
-<!DOCTYPE html>
-<html lang="en">
+{% extends 'base.html' %}
 
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>edit</title>
-</head>
+{% block content %}
 
-<body>
-  <form method="POST">
-    {% csrf_token %}
 
-    <input type="title" name="title" value="{{posts.title}}">
+<form method="POST">
+  {% csrf_token %}
+  <input type="title" name="title" value="{{posts.title}}">
     <br><br>
     <textarea name="content">{{posts.content}}</textarea>
     <br><br>
     <button type="submit">ذخیره اطلاعات</button>
-  </form>
+  
   <br><br>
   <a href="{% url 'post_detail' posts.id %}">انصراف</a>
-</body>
+</form>
 
-</html>
+
+    
+
+
+{% endblock %}

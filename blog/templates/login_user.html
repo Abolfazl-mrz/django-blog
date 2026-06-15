@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2 style="text-align: center;">login</h2>
+
+<form method="POST">
+  {% csrf_token %}
+
+  <div style="text-align: center;">
+    <p>username:</p>
+  <input type="text" name="username" style="text-align: center;">
+  </div>
+
+  <br><br>
+  <div style="text-align: center;">
+    <p>password</p>
+  <input type="password" name="password">
+  </div>
+
+  <br><br>
+<div style="text-align: center;">
+  <button type="submit">
+    login
+  </button>
+  </div>
+</form>
+
+{% endblock %}
