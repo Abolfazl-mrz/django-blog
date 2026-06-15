@@ -12,7 +12,7 @@ def home(request):
     return render(
         request,
         "home.html",
-        {"post" :post}
+        {"posts" :post}
     )
 
 
@@ -97,7 +97,7 @@ def delete_post(request, post_id):
     return render(
         request,
         "delete_post.html",
-        {"posts":post}
+        {"post":post}
     )
 
 def register(request):
