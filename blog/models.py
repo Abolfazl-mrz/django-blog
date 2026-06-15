@@ -8,9 +8,23 @@ class Post(models.Model):
   def __str__(self):
     return self.title 
   
-class post2(models.Model):
-  title = models.CharField(max_length=200)
+
+class comment(models.Model):
+  post = models.ForeignKey(
+    Post,
+    on_delete=models.CASCADE
+  )
+  author = models.ForeignKey(
+    User,
+    on_delete=models.CASCADE
+  )
+
+  content = models.TextField()
+
   def __str__(self):
-    return self.title
+    return self.content[:30]
+
+  
+
 
 

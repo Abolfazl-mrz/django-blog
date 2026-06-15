@@ -3,21 +3,32 @@
 
 {% block content %}
 
-<h2>{{ posts.title }}</h2>
+<h2>{{ post.title }}</h2>
+<br>
+<h3>comments</h3>
+{% for comment in comments %}
+  <p>
+    <strong>{{ comment.author }}</strong>
+  </p>
+  <p>
+    {{ comment.content }}
+  </p>
+  <hr>
+{% endfor %}
 
-<p>{{ posts.content }}</p>
+<p>{{ post.content }}</p>
 
 <a href="{% url 'home' %}">بازگشت</a>
 
 <br><br>
 
-<a href="{% url 'edit_post' posts.id %}">
+<a href="{% url 'edit_post' post.id %}">
   ویرایش
 </a>
 
 <br><br>
 
-<a href="{% url 'delete_post' posts.id %}">
+<a href="{% url 'delete_post' post.id %}">
   Delete
 </a>
 

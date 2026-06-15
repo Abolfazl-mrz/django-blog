@@ -5,14 +5,14 @@
 
 <form method="POST">
   {% csrf_token %}
-  <input type="title" name="title" value="{{posts.title}}">
+  <input type="title" name="title" value="{{post.title}}">
     <br><br>
-    <textarea name="content">{{posts.content}}</textarea>
+    <textarea name="content">{{post.content}}</textarea>
     <br><br>
     <button type="submit">ذخیره اطلاعات</button>
   
   <br><br>
-  <a href="{% url 'post_detail' posts.id %}">انصراف</a>
+  <a href="{% url 'post_detail' post.id %}">انصراف</a>
 </form>
 
 

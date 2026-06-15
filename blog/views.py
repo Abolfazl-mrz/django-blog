@@ -7,30 +7,32 @@ from .models import Post
 from .forms import PostForm
 
 def home(request):
-    posts = Post.objects.all()
+    post = Post.objects.all()
 
     return render(
         request,
         "home.html",
-        {"posts" :posts}
+        {"post" :post}
     )
 
 
 def post_detail(request, post_id):
-    posts = Post.objects.get(id = post_id)
+    post = Post.objects.get(id = post_id)
+    comment = post.comment_set.all()
     return render(
         request,
         "post_detail.html",
-        {"posts":posts}
+        {"post":post,
+         "comment":comment}
     ) 
 
 
 def post_list(request):
-    posts = Post.objects.all()
+    post = Post.objects.all()
     return render(
         request,
         "post_list.html",
-        {"posts" : posts}
+        {"post" : post}
     )
 
 @login_required
@@ -62,30 +64,30 @@ def create_post(request):
 @login_required
 def edit_post(request, post_id):
 
-    posts = get_object_or_404(Post, id=post_id)
+    post = get_object_or_404(Post, id=post_id)
 
     if request.method == "POST":
-        posts.title = request.POST.get("title")
-        posts.content = request.POST.get("content")
-        posts.save()
+        post.title = request.POST.get("title")
+        post.content = request.POST.get("content")  
+        post.save()
         messages.success(
             request,
             "پست با موفقیت ویرایش شد"
         )
-        return redirect("post_detail", post_id =posts.id)
+        return redirect("post_detail", post_id =post.id)
     return render(
         request,
         "edit_post.html",
-        {"posts":posts}
+        {"post":post}
     )
         
 
 def delete_post(request, post_id):
 
-    posts = get_object_or_404(Post, id=post_id)
+    post = get_object_or_404(Post, id=post_id)
 
     if request.method == "POST":
-        posts.delete()
+        post.delete()
         messages.success(
             request,
             "پست با موفقیت حذف شد"
@@ -95,7 +97,7 @@ def delete_post(request, post_id):
     return render(
         request,
         "delete_post.html",
-        {"posts":posts}
+        {"posts":post}
     )
 
 def register(request):
